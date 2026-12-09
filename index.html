@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7f6">
+    <meta name="description" content="30 случайных вопросов по криминалистике с подробным разбором ответов.">
+    <title>Тест по криминалистике</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Тест по криминалистике">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3.5 5.5 6v5c0 4.2 2.7 8 6.5 9.5 3.8-1.5 6.5-5.3 6.5-9.5V6L12 3.5Z"/><path d="m9.1 12 1.8 1.8 4-4"/></svg>
+        </span>
+        <span><strong>Криминалистика</strong><small>Обучающий тест</small></span>
+      </a>
+      <span class="attempt-badge" id="attempt-badge">Новая попытка</span>
+    </header>
+
+    <main class="app-shell">
+      <section class="start-view" id="start-view">
+        <div class="intro">
+          <p class="eyebrow">ПРОВЕРКА ЗНАНИЙ</p>
+          <h1>Готовы проверить знания<br><span>по криминалистике?</span></h1>
+          <p class="intro-text">В каждой попытке формируется случайный набор из 30 вопросов. В конце вы получите оценку и разбор каждого ответа.</p>
+        </div>
+
+        <div class="start-card">
+          <div class="start-card-top">
+            <span class="question-count"><strong>30</strong><small>вопросов</small></span>
+            <span class="decorative-ring" aria-hidden="true"></span>
+          </div>
+          <div class="start-card-bottom">
+            <div>
+              <p>Формат</p>
+              <strong>Один правильный ответ</strong>
+            </div>
+            <button class="primary-button" id="start-button" type="button">
+              Начать тест
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="test-view" id="test-view" hidden>
+        <div class="test-heading">
+          <div>
+            <p class="section-kicker">ТЕКУЩАЯ ПОПЫТКА</p>
+            <h2 id="question-title">Вопрос 1 из 30</h2>
+          </div>
+          <div class="progress-percent" id="progress-percent">0%</div>
+        </div>
+        <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+
+        <article class="question-card">
+          <p class="question-category" id="question-category">Криминалистика</p>
+          <h3 id="question-text"></h3>
+          <div class="options" id="options" role="radiogroup"></div>
+        </article>
+
+        <div class="test-actions">
+          <button class="secondary-button" id="previous-button" type="button">Назад</button>
+          <button class="primary-button" id="next-button" type="button" disabled>
+            <span>Следующий вопрос</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="result-view" id="result-view" hidden>
+        <div class="result-hero">
+          <div class="score-ring" id="score-ring">
+            <div><strong id="score-percent">0%</strong><span>результат</span></div>
+          </div>
+          <div class="result-copy">
+            <p class="section-kicker">РЕЗУЛЬТАТ ПОПЫТКИ</p>
+            <h2 id="result-status">Тест не пройден</h2>
+            <p id="result-message"></p>
+            <div class="result-stats">
+              <div><strong id="correct-count">0</strong><span>Правильно</span></div>
+              <div><strong id="incorrect-count">0</strong><span>Неправильно</span></div>
+              <div><strong>30</strong><span>Всего</span></div>
+            </div>
+          </div>
+          <button class="primary-button" id="retry-button" type="button">Пройти ещё раз</button>
+        </div>
+
+        <div class="review-heading">
+          <div>
+            <p class="section-kicker">ПОДРОБНЫЙ РАЗБОР</p>
+            <h2>Все 30 вопросов</h2>
+          </div>
+        </div>
+        <div class="review-list" id="review-list"></div>
+      </section>
+    </main>
+
+    <div class="loading" id="loading" role="status" aria-live="polite">Загружаем вопросы…</div>
+  </body>
+</html>
